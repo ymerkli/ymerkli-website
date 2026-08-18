@@ -143,12 +143,15 @@ const structuredData = {
         const initialColorScheme = ""; // "light" | "dark"
         const currentTheme = localStorage.getItem("theme");
 
+        // Keep this in sync with getPreferTheme() in src/scripts/theme.ts.
         function getPreferTheme() {
           if (currentTheme) return currentTheme;
           if (initialColorScheme) return initialColorScheme;
-          return window.matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
+
+          // Follow the system when it states a preference, otherwise light.
+          if (window.matchMedia("(prefers-color-scheme: dark)").matches)
+            return "dark";
+          return "light";
         }
 
         const themeValue = getPreferTheme();

@@ -15,10 +15,10 @@ function getPreferTheme(): string {
   // return initial color scheme if it is set (site default)
   if (initialColorScheme) return initialColorScheme;
 
-  // return user device's prefer color scheme (system fallback)
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? DARK
-    : LIGHT;
+  // Follow the system when it states a preference. A system set to light, or
+  // expressing no preference at all, both fall through to light.
+  if (window.matchMedia("(prefers-color-scheme: dark)").matches) return DARK;
+  return LIGHT;
 }
 
 // Use existing theme value from inline script if available, otherwise detect
