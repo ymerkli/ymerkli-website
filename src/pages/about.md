@@ -38,5 +38,13 @@ tooling is still catching up.
 Outside of work: kitesurfing and ski touring whenever the conditions cooperate, salsa dancing, and
 strength training. I spend a lot of time in the mountains.
 
-Find me on [GitHub](https://github.com/ymerkli) or [LinkedIn](https://linkedin.com/in/ymerkl) or
-reach me at [y.merkli@gmail.com](mailto:y.merkli@gmail.com).
+Find me on [GitHub](https://github.com/ymerkli) or [LinkedIn](https://linkedin.com/in/ymerkl), or
+reach me at:
+
+<img
+  src="/email.png"
+  alt="My email address, spelled out in cut-out paper letters"
+  width="598"
+  height="80"
+  style="max-width: 100%; height: auto;"
+/>

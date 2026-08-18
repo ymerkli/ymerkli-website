@@ -1,179 +1,114 @@
-# AstroPaper 📄
+# ymerkli.com
 
-[![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)](https://www.figma.com/community/file/1356898632249991861)
-![Typescript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![GitHub](https://img.shields.io/github/license/satnaing/astro-paper?color=%232F3741&style=for-the-badge)
-[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white&style=for-the-badge)](https://conventionalcommits.org)
-[![Commitizen friendly](https://img.shields.io/badge/commitizen-friendly-brightgreen.svg?style=for-the-badge)](http://commitizen.github.io/cz-cli/)
+Source for my personal website and blog, live at [ymerkli.com](https://ymerkli.com/). I write mostly
+about AI evaluation, interpretability, and whatever small experiments I've been running.
 
-AstroPaper is a minimal, responsive, accessible and SEO-friendly Astro blog theme. This theme is designed and crafted based on [my personal blog](https://satnaing.dev/blog).
+Built on [AstroPaper](https://github.com/satnaing/astro-paper) by Sat Naing, with some additions of
+my own (interactive React charts, an importer for posts written elsewhere). Deployed to Netlify.
 
-Read [the blog posts](https://astro-paper.pages.dev/posts/) or check [the README Documentation Section](#-documentation) for more info.
+## Tech stack
 
-## 🔥 Features
+- [Astro](https://astro.build/) with [MDX](https://mdxjs.com/) and [React](https://react.dev/) islands, TypeScript throughout
+- [TailwindCSS](https://tailwindcss.com/) for styling
+- [Pagefind](https://pagefind.app/) for static search
+- [regl-scatterplot](https://github.com/flekschas/regl-scatterplot) for the interactive charts
+- [Satori](https://github.com/vercel/satori) and [resvg](https://github.com/yisibl/resvg-js) to generate an OG image per post
+- [Giscus](https://giscus.app/) for comments
+- [Netlify](https://netlify.com/) for hosting (Node 22, `pnpm run build`, publishes `dist/`)
 
-- [x] type-safe markdown
-- [x] super fast performance
-- [x] accessible (Keyboard/VoiceOver)
-- [x] responsive (mobile ~ desktops)
-- [x] SEO-friendly
-- [x] light & dark mode
-- [x] fuzzy search
-- [x] draft posts & pagination
-- [x] sitemap & rss feed
-- [x] followed best practices
-- [x] highly customizable
-- [x] dynamic OG image generation for blog posts [#15](https://github.com/satnaing/astro-paper/pull/15) ([Blog Post](https://astro-paper.pages.dev/posts/dynamic-og-image-generation-in-astropaper-blog-posts/))
+## Running locally
 
-_Note: I've tested screen-reader accessibility of AstroPaper using **VoiceOver** on Mac and **TalkBack** on Android. I couldn't test all other screen-readers out there. However, accessibility enhancements in AstroPaper should be working fine on others as well._
+```bash
+pnpm install
+pnpm run dev        # http://localhost:4321
+```
 
-## ✅ Lighthouse Score
+Or with Docker:
 
-<p align="center">
-  <a href="https://pagespeed.web.dev/report?url=https%3A%2F%2Fastro-paper.pages.dev%2F&form_factor=desktop">
-    <img width="710" alt="AstroPaper Lighthouse Score" src="AstroPaper-lighthouse-score.svg">
-  </a>
-</p>
+```bash
+docker compose up -d
+```
 
-## 🚀 Project Structure
-
-Inside of AstroPaper, you'll see the following folders and files:
+## Project structure
 
 ```bash
 /
 ├── public/
-│   ├── pagefind/ # auto-generated when build
-│   ├── favicon.svg
-│   └── astropaper-og.jpg
+│   ├── blog/            # per-post images and interactive HTML, written by the import script
+│   ├── data/            # paper PDFs, survey datasets served to the client
+│   └── pagefind/        # generated at build time
+├── scripts/
+│   ├── import_learning_post.py   # imports a Markdown post from my notes repo
+│   └── state-of-ai/              # Python analysis pipeline behind the survey post
 ├── src/
-│   ├── assets/
-│   │   ├── icons/
-│   │   └── images/
 │   ├── components/
+│   │   └── state-of-ai/          # React scatterplot components used from MDX
 │   ├── data/
-│   │   └── blog/
-│   │       └── some-blog-posts.md
+│   │   ├── blog/                 # the actual posts
+│   │   └── blog_examples/        # upstream AstroPaper docs, kept for reference only
 │   ├── layouts/
 │   ├── pages/
-│   ├── scripts/
-│   ├── styles/
-│   ├── utils/
-│   ├── config.ts
-│   ├── constants.ts
-│   ├── content.config.ts
-│   ├── env.d.ts
-│   └── remark-collapse.d.ts
+│   ├── config.ts                 # site title, author, timezone, pagination
+│   └── content.config.ts         # frontmatter schema
 └── astro.config.ts
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+`src/data/blog_examples/` is not part of the content collection (the glob in `content.config.ts` only
+picks up `src/data/blog`), so nothing in there is published. It's the upstream theme documentation,
+which is genuinely useful when I forget how something works.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Writing a post
 
-All blog posts are stored in `src/data/blog` directory.
+Add a `.md` or `.mdx` file to `src/data/blog/`. The frontmatter schema lives in
+`src/content.config.ts`; `title`, `description`, and `pubDatetime` are required and the rest have
+defaults:
 
-## 📖 Documentation
-
-Documentation can be read in two formats\_ _markdown_ & _blog post_.
-
-- Configuration - [markdown](src/data/blog/how-to-configure-astropaper-theme.md) | [blog post](https://astro-paper.pages.dev/posts/how-to-configure-astropaper-theme/)
-- Add Posts - [markdown](src/data/blog/adding-new-post.md) | [blog post](https://astro-paper.pages.dev/posts/adding-new-posts-in-astropaper-theme/)
-- Customize Color Schemes - [markdown](src/data/blog/customizing-astropaper-theme-color-schemes.md) | [blog post](https://astro-paper.pages.dev/posts/customizing-astropaper-theme-color-schemes/)
-- Predefined Color Schemes - [markdown](src/data/blog/predefined-color-schemes.md) | [blog post](https://astro-paper.pages.dev/posts/predefined-color-schemes/)
-
-## 💻 Tech Stack
-
-**Main Framework** - [Astro](https://astro.build/)  
-**Type Checking** - [TypeScript](https://www.typescriptlang.org/)  
-**Styling** - [TailwindCSS](https://tailwindcss.com/)  
-**UI/UX** - [Figma Design File](https://www.figma.com/community/file/1356898632249991861)  
-**Static Search** - [FuseJS](https://pagefind.app/)  
-**Icons** - [Tablers](https://tabler-icons.io/)  
-**Code Formatting** - [Prettier](https://prettier.io/)  
-**Deployment** - [Cloudflare Pages](https://pages.cloudflare.com/)  
-**Illustration in About Page** - [https://freesvgillustration.com](https://freesvgillustration.com/)  
-**Linting** - [ESLint](https://eslint.org)
-
-## 👨🏻‍💻 Running Locally
-
-You can start using this project locally by running the following command in your desired directory:
-
-```bash
-# pnpm
-pnpm create astro@latest --template satnaing/astro-paper
-
-# bun
-bun create astro@latest -- --template satnaing/astro-paper
-
-# yarn
-yarn create astro --template satnaing/astro-paper
-
-# bun
-bun create astro@latest -- --template satnaing/astro-paper
-```
-
-Then start the project by running the following commands:
-
-```bash
-# install dependencies if you haven't done so in the previous step.
-pnpm install
-
-# start running the project
-pnpm run dev
-```
-
-As an alternative approach, if you have Docker installed, you can use Docker to run this project locally. Here's how:
-
-```bash
-# Build the Docker image
-docker build -t astropaper .
-
-# Run the Docker container
-docker run -p 4321:80 astropaper
-```
-
-## Google Site Verification (optional)
-
-You can easily add your [Google Site Verification HTML tag](https://support.google.com/webmasters/answer/9008080#meta_tag_verification&zippy=%2Chtml-tag) in AstroPaper using an environment variable. This step is optional. If you don't add the following environment variable, the google-site-verification tag won't appear in the HTML `<head>` section.
-
-```bash
-# in your environment variable file (.env)
-PUBLIC_GOOGLE_SITE_VERIFICATION=your-google-site-verification-value
-```
-
-> See [this discussion](https://github.com/satnaing/astro-paper/discussions/334#discussioncomment-10139247) for adding AstroPaper to the Google Search Console.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-> **_Note!_** For `Docker` commands we must have it [installed](https://docs.docker.com/engine/install/) in your machine.
-
-| Command                              | Action                                                                                                                           |
-| :----------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm install`                       | Installs dependencies                                                                                                            |
-| `pnpm run dev`                       | Starts local dev server at `localhost:4321`                                                                                      |
-| `pnpm run build`                     | Build your production site to `./dist/`                                                                                          |
-| `pnpm run preview`                   | Preview your build locally, before deploying                                                                                     |
-| `pnpm run format:check`              | Check code format with Prettier                                                                                                  |
-| `pnpm run format`                    | Format codes with Prettier                                                                                                       |
-| `pnpm run sync`                      | Generates TypeScript types for all Astro modules. [Learn more](https://docs.astro.build/en/reference/cli-reference/#astro-sync). |
-| `pnpm run lint`                      | Lint with ESLint                                                                                                                 |
-| `docker compose up -d`               | Run AstroPaper on docker, You can access with the same hostname and port informed on `dev` command.                              |
-| `docker compose run app bun install` | You can run any command above into the docker container.                                                                         |
-| `docker build -t astropaper .`       | Build Docker image for AstroPaper.                                                                                               |
-| `docker run -p 4321:80 astropaper`   | Run AstroPaper on Docker. The website will be accessible at `http://localhost:4321`.                                             |
-
-> **_Warning!_** Windows PowerShell users may need to install the [concurrently package](https://www.npmjs.com/package/concurrently) if they want to [run diagnostics](https://docs.astro.build/en/reference/cli-reference/#astro-check) during development (`astro check --watch & astro dev`). For more info, see [this issue](https://github.com/satnaing/astro-paper/issues/113).
-
-## ✨ Feedback & Suggestions
-
-If you have any suggestions/feedback, you can contact me via [my email](mailto:contact@satnaing.dev). Alternatively, feel free to open an issue if you find bugs or want to request new features.
-
-## 📜 License
-
-Licensed under the MIT License, Copyright © 2025
-
+```yaml
 ---
+author: Yannick Merkli
+pubDatetime: 2026-07-29T12:00:00Z
+title: "How a Transformer Takes a Max"
+slug: how-a-transformer-takes-max
+featured: true
+draft: false
+tags:
+  - mechanistic-interpretability
+description: >
+  Shown in post listings, RSS, and the generated OG image.
+hideEditPost: true
+---
+```
 
-Made with 🤍 by [Sat Naing](https://satnaing.dev) 👨🏻‍💻 and [contributors](https://github.com/satnaing/astro-paper/graphs/contributors).
+Files prefixed with `_` are ignored. `draft: true` keeps a post out of the build, and a `pubDatetime`
+in the future keeps it hidden until then (with a 15 minute margin, set in `config.ts`).
+
+For posts drafted in my notes repo, `scripts/import_learning_post.py` handles the mechanical part:
+it copies referenced images into `public/blog/<slug>/`, embeds sibling interactive HTML as an iframe
+with the PNG as a `<noscript>` fallback, strips the leading H1, rewrites inter-post links, and writes
+the frontmatter.
+
+## Commands
+
+| Command                | Action                                                        |
+| :--------------------- | :------------------------------------------------------------ |
+| `pnpm install`         | Install dependencies                                          |
+| `pnpm run dev`         | Dev server at `localhost:4321`                                |
+| `pnpm run build`       | Type check, build to `./dist/`, then index with Pagefind      |
+| `pnpm run preview`     | Preview the production build                                  |
+| `pnpm run sync`        | Regenerate Astro types                                        |
+| `pnpm run lint`        | ESLint                                                        |
+| `pnpm run format`      | Prettier, `format:check` to only check                        |
+| `docker compose up -d` | Same as `dev`, in a container                                  |
+
+## Google site verification (optional)
+
+Set `PUBLIC_GOOGLE_SITE_VERIFICATION` in `.env` and the meta tag gets added to `<head>`. Without it,
+the tag is omitted.
+
+## Credits
+
+Theme: [AstroPaper](https://github.com/satnaing/astro-paper) by
+[Sat Naing](https://satnaing.dev) and [contributors](https://github.com/satnaing/astro-paper/graphs/contributors).
+Licensed under the MIT License.
+
+Contact details are on the [about page](https://ymerkli.com/about/).
