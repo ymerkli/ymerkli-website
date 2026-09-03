@@ -5,6 +5,8 @@ title: "How a one-head attention-only transformer computes the maximum"
 slug: how-a-transformer-takes-max
 featured: true
 draft: false
+topic: "Interpretability"
+thumbnail: "/data/blog/how-a-transformer-takes-max/thumbnail.png"
 tags:
   - mechanistic-interpretability
   - transformers

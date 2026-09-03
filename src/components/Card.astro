@@ -1,33 +1,116 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { slugifyStr } from "@/utils/slugify";
 import { getPath } from "@/utils/getPath";
+import getReadingTime from "@/utils/getReadingTime";
 import Datetime from "./Datetime.astro";
 
 type Props = {
-  variant?: "h2" | "h3";
+  variant?: "h2" | "h3" | "featured" | "compact";
 } & CollectionEntry<"blog">;
 
-const { variant: Heading = "h2", id, data, filePath } = Astro.props;
+const { variant = "h2", id, data, filePath, body } = Astro.props;
 
-const { title, description, ...props } = data;
+const { title, description, thumbnail, topic, ...props } = data;
+
+const href = getPath(id, filePath);
+const readingTime = getReadingTime(body);
+
+const thumbClass = [
+  "w-full rounded-lg object-cover",
+  variant === "featured" ? "h-[118px] sm:h-full sm:self-stretch" : "h-[92px]",
+];
 ---
 
-<li class="my-6">
-  <a
-    href={getPath(id, filePath)}
-    class:list={[
-      "inline-block text-lg font-medium text-accent",
-      "decoration-dashed underline-offset-4 hover:underline",
-      "focus-visible:no-underline focus-visible:underline-offset-0",
-    ]}
-  >
-    <Heading
-      style={{ viewTransitionName: slugifyStr(title.replaceAll(".", "-")) }}
+{
+  variant === "featured" || variant === "compact" ? (
+    <a
+      href={href}
+      class:list={[
+        "post-card grid grid-cols-1 items-center gap-[22px] rounded-xl border border-transparent p-3.5",
+        "transition-[box-shadow,border-color,background-color] duration-200 ease-out",
+        variant === "featured"
+          ? "post-card-featured border-border bg-background"
+          : "post-card-compact -mx-3.5 hover:bg-muted",
+        thumbnail &&
+          (variant === "featured"
+            ? "sm:grid-cols-[200px_1fr] sm:items-stretch"
+            : "sm:grid-cols-[140px_1fr]"),
+      ]}
     >
-      {title}
-    </Heading>
-  </a>
-  <Datetime {...props} />
-  <p>{description}</p>
-</li>
+      {thumbnail && (
+        <img src={thumbnail} alt="" loading="lazy" class:list={thumbClass} />
+      )}
+      <div
+        class:list={[
+          "flex min-w-0 flex-col",
+          variant === "featured" ? "gap-2" : "gap-[7px]",
+        ]}
+      >
+        {variant === "featured" && (
+          <div class="flex items-center gap-2.5">
+            {topic && (
+              <span class="rounded-full border border-accent/30 px-2.5 py-1 text-[11px] font-semibold tracking-[0.1em] text-accent uppercase">
+                {topic}
+              </span>
+            )}
+            <Datetime {...props} hideIcon class="text-[13px]" />
+            <span class="text-[13px] text-foreground/60">· {readingTime}</span>
+          </div>
+        )}
+        {variant === "compact" && (
+          <div class="flex items-center gap-2.5">
+            <Datetime {...props} hideIcon class="text-[13px]" />
+            <span class="text-[13px] text-foreground/60">· {readingTime}</span>
+          </div>
+        )}
+        <h3
+          class:list={[
+            "text-pretty font-semibold text-accent",
+            variant === "featured"
+              ? "text-xl leading-[1.28] tracking-[-0.02em]"
+              : "text-lg leading-[1.35] tracking-[-0.015em]",
+          ]}
+        >
+          {title}
+        </h3>
+        <p
+          class:list={[
+            "text-foreground/80",
+            variant === "featured"
+              ? "line-clamp-2 text-sm leading-[1.55] text-pretty"
+              : "text-[14.5px] leading-[1.6]",
+          ]}
+        >
+          {description}
+        </p>
+      </div>
+    </a>
+  ) : (
+    <li class="my-6">
+      <a
+        href={href}
+        class:list={[
+          "inline-block text-lg font-medium text-accent",
+          "decoration-dashed underline-offset-4 hover:underline",
+          "focus-visible:no-underline focus-visible:underline-offset-0",
+        ]}
+      >
+        {variant === "h3" ? <h3>{title}</h3> : <h2>{title}</h2>}
+      </a>
+      <Datetime {...props} />
+      <p>{description}</p>
+    </li>
+  )
+}
+
+<style>
+  .post-card-featured:hover {
+    border-color: color-mix(in srgb, var(--accent) 20%, var(--border));
+    box-shadow: 0 6px 24px -12px color-mix(in srgb, var(--foreground) 22%, transparent);
+  }
+
+  .post-card:focus-visible {
+    outline: 2px dashed var(--accent);
+    outline-offset: 1px;
+  }
+</style>

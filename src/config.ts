@@ -4,7 +4,7 @@ export const SITE = {
   profile: "https://ymerkli.com/",
   desc: "Personal website of Yannick Merkli.",
   title: "Yannick Merkli",
-  ogImage: "astropaper-og.jpg",
+  ogImage: "",
   lightAndDarkMode: true,
   postPerIndex: 4,
   postPerPage: 4,
