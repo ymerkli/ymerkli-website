@@ -6,6 +6,10 @@ title: "About"
 I'm a machine learning engineer based in Zurich, working on AI evals, risk, and safety.
 You can also [download my CV (PDF)](/yannick_merkli_cv.pdf).
 
+**Jan – Apr 2027** &nbsp;*Incoming Research Fellow, [LASR Labs](https://www.arcadiaimpact.org/lasr)*
+
+I'm joining the Winter 2027 cohort of LASR Labs in London, a 13-week AI safety research program.
+
 **2025 –** &nbsp;*Engineering Manager, [LatticeFlow AI](https://latticeflow.ai)*
 
 I built the first prototype of LatticeFlow's
@@ -60,8 +64,8 @@ AI safety, security and interpretability.
 
 Outside of work I like being outdoors: kitesurfing, ski touring, hiking, etc.
 
-Find me on [GitHub](https://github.com/ymerkli) or [LinkedIn](https://linkedin.com/in/ymerkli), or
-reach me at:
+Find me on [GitHub](https://github.com/ymerkli), [LinkedIn](https://linkedin.com/in/ymerkli) or
+[Google Scholar](https://scholar.google.com/citations?user=XUyd4oIAAAAJ&hl=en), or reach me at:
 
 <img
   src="/email.png"
