@@ -4,6 +4,7 @@ title: "About"
 ---
 
 I'm a machine learning engineer based in Zurich, working on AI evals, risk, and safety.
+You can also [download my CV (PDF)](/yannick_merkli_cv.pdf).
 
 **2025 –** &nbsp;*Engineering Manager, [LatticeFlow AI](https://latticeflow.ai)*
 
@@ -59,7 +60,7 @@ AI safety, security and interpretability.
 
 Outside of work I like being outdoors: kitesurfing, ski touring, hiking, etc.
 
-Find me on [GitHub](https://github.com/ymerkli) or [LinkedIn](https://linkedin.com/in/ymerkl), or
+Find me on [GitHub](https://github.com/ymerkli) or [LinkedIn](https://linkedin.com/in/ymerkli), or
 reach me at:
 
 <img
